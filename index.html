@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caption Studio</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      /* ── Design tokens ───────────────────────────────────────── */
+      :root {
+        color-scheme: light;
+        --bg:              #f7f7f5;
+        --bg-panel:        #efefed;
+        --bg-card:         rgba(0,0,0,0.03);
+        --bg-input:        rgba(0,0,0,0.04);
+        --border:          rgba(0,0,0,0.09);
+        --border-sub:      rgba(0,0,0,0.065);
+        --text-1:          #111111;
+        --text-2:          #666666;
+        --text-3:          #9e9e9e;
+        --text-4:          #c8c8c8;
+        --accent:          #feff06;
+        --accent-text:     #78700a;
+        --accent-border:   rgba(120,112,10,0.28);
+        --accent-dim:      rgba(120,112,10,0.05);
+        --accent-glow:     rgba(120,112,10,0.14);
+        --accent-btn-glow: 0 0 18px rgba(180,170,0,0.25);
+        --accent-btn-hover:0 0 28px rgba(180,170,0,0.4);
+        --badge-bg:        #c9c200;
+        --badge-text:      #fff;
+        --logo-shadow:     0 0 22px rgba(180,170,0,0.28);
+        --spinner-track:   rgba(0,0,0,0.09);
+        --card-shadow:     0 4px 28px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+        --blob-1:          rgba(80,20,160,0.05);
+        --blob-2:          rgba(180,170,0,0.04);
+        --error:           #dc2626;
+        --error-bg:        rgba(220,38,38,0.05);
+        --error-border:    rgba(220,38,38,0.18);
+        --scrollbar:       rgba(0,0,0,0.15);
+        --section-line:    rgba(0,0,0,0.07);
+        --tab-bg:          rgba(0,0,0,0.04);
+        --tab-active:      rgba(0,0,0,0.08);
+        --tab-active-text: #111;
+        --tab-muted-text:  #b0b0b0;
+        --code-color:      #b0b0b0;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg:              #08080a;
+          --bg-panel:        #0c0c0f;
+          --bg-card:         rgba(255,255,255,0.02);
+          --bg-input:        rgba(255,255,255,0.04);
+          --border:          rgba(255,255,255,0.07);
+          --border-sub:      rgba(255,255,255,0.055);
+          --text-1:          #ededed;
+          --text-2:          #777777;
+          --text-3:          #444444;
+          --text-4:          #282828;
+          --accent:          #feff06;
+          --accent-text:     #feff06;
+          --accent-border:   rgba(254,255,6,0.22);
+          --accent-dim:      rgba(254,255,6,0.05);
+          --accent-glow:     rgba(254,255,6,0.2);
+          --accent-btn-glow: 0 0 18px rgba(254,255,6,0.2);
+          --accent-btn-hover:0 0 28px rgba(254,255,6,0.38);
+          --badge-bg:        #feff06;
+          --badge-text:      #000;
+          --logo-shadow:     0 0 22px rgba(254,255,6,0.22);
+          --spinner-track:   rgba(255,255,255,0.06);
+          --card-shadow:     0 24px 64px rgba(0,0,0,0.5);
+          --blob-1:          rgba(110,30,180,0.12);
+          --blob-2:          rgba(254,255,6,0.07);
+          --error:           #f87171;
+          --error-bg:        rgba(248,113,113,0.05);
+          --error-border:    rgba(248,113,113,0.18);
+          --scrollbar:       rgba(255,255,255,0.1);
+          --section-line:    rgba(255,255,255,0.05);
+          --tab-bg:          rgba(255,255,255,0.03);
+          --tab-active:      rgba(255,255,255,0.07);
+          --tab-active-text: #e0e0e0;
+          --tab-muted-text:  #444444;
+          --code-color:      #333333;
+        }
+      }
+
+      /* ── Base ────────────────────────────────────────────────── */
+      body {
+        background: var(--bg);
+        color: var(--text-1);
+        font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* ── Scrollbar ───────────────────────────────────────────── */
+      ::-webkit-scrollbar { width: 4px; height: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 100px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+      /* ── Range input ─────────────────────────────────────────── */
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 3px;
+        background: var(--section-line);
+        border-radius: 100px;
+        outline: none;
+        cursor: pointer;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 12px;
+        height: 12px;
+        background: var(--text-1);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      input[type="range"]::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+        box-shadow: 0 0 0 3px var(--border);
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 12px; height: 12px;
+        background: var(--text-1);
+        border-radius: 50%; border: none; cursor: pointer;
+      }
+      input[type="range"]::-moz-range-track {
+        height: 3px; background: var(--section-line); border-radius: 100px;
+      }
+
+      /* ── Checkbox ────────────────────────────────────────────── */
+      input[type="checkbox"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 15px; height: 15px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--bg-card);
+        cursor: pointer;
+        position: relative;
+        flex-shrink: 0;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      input[type="checkbox"]:checked {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      input[type="checkbox"]:checked::after {
+        content: '';
+        position: absolute;
+        left: 4px; top: 1px;
+        width: 4px; height: 8px;
+        border: 2px solid #000;
+        border-top: none; border-left: none;
+        transform: rotate(40deg);
+      }
+
+      /* ── Select options ──────────────────────────────────────── */
+      select option { background: var(--bg-panel); color: var(--text-1); }
+
+      /* ── Animations ──────────────────────────────────────────── */
+      @keyframes spin    { to { transform: rotate(360deg) } }
+      @keyframes fadeIn  { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+      /* ── Caption fonts (needed by StylePreview outside Remotion) ─ */
+      @font-face { font-family: 'InterBlack';       src: url('/fonts/Inter-Black-900.otf')    format('opentype'); font-weight: 900; }
+      @font-face { font-family: 'Montra';           src: url('/fonts/Montra-Regular.otf')     format('opentype'); }
+      @font-face { font-family: 'ZTTalkBoldItalic'; src: url('/fonts/ZTTalk-BoldItalic.otf')  format('opentype'); font-weight: 700; font-style: italic; }
+      @font-face { font-family: 'GothamBold';       src: url('/fonts/GothamBold.otf')         format('opentype'); font-weight: 700; }
+      @font-face { font-family: 'GothamMedium';     src: url('/fonts/GothamMedium.ttf')       format('truetype'); font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

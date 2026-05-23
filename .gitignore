@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# User data — uploaded videos and rendered exports
+uploads/
+output/
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Personal files in public/
+public/*.mov
+public/*.mp4
+public/*.mp3
+
+# Test artifacts
+test-results/
+playwright-report/
+coverage/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code local settings
+.claude/

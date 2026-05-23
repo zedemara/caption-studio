@@ -1,0 +1,15 @@
+services:
+  caption-studio:
+    build: .
+    ports:
+      - "4000:4000"
+    volumes:
+      - uploads:/app/uploads
+      - output:/app/output
+      - whisper-cache:/root/.cache/whisper
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  output:
+  whisper-cache:
